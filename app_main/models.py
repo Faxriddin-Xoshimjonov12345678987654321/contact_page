@@ -16,3 +16,6 @@ class Post(models.Model):
         verbose_name = "Post"
         verbose_name_plural = "Postlar"
 
+class Contact(models.Model):
+    title =models.CharField(max_length=100)
+    description =models.TextField()
