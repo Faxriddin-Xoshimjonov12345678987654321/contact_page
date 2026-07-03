@@ -17,5 +17,17 @@ class Post(models.Model):
         verbose_name_plural = "Postlar"
 
 class Contact(models.Model):
-    title =models.CharField(max_length=100)
-    description =models.TextField()
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20, null=True, blank=True)
+    subject = models.CharField(max_length=150, null=True, blank=True)
+    message = models.TextField()
+    created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.name} - {self.subject}" if self.subject else self.name 
+    
+    class Meta:
+        ordering = ["-created"]
+        verbose_name = "Murojaat"
+        verbose_name_plural = "Murojatlaar"

@@ -1,0 +1,54 @@
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #0f172a;
+    }
+</style>
+
+<div class="min-h-screen py-12 px-5">
+
+    <div class="text-center mb-12" data-aos="fade-down">
+        <span class="material-icons text-5xl text-blue-400">mail</span>
+        <h1 class="text-white text-4xl font-semibold mt-3">Murojaatlar sahifasi</h1>
+        <p class="text-gray-400 mt-2">Foydalanuvchilardan kelgan barcha murojaatlar</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-6 max-w-5xl mx-auto">
+        {% for contact in contacts %}
+        <div data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:'50' }}"
+            class="bg-slate-800 hover:bg-slate-700 transition w-96 rounded-xl p-6 shadow-lg border border-slate-700">
+
+            <div class="flex items-center justify-between mb-3">
+                <span class="bg-blue-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                    #{{ forloop.counter }}
+                </span>
+                <span class="material-icons text-gray-500 text-lg">person</span>
+            </div>
+
+            <p class="font-semibold text-xl text-white">
+                {{ contact.title|default:"Sarlavha kiritilmagan" }}
+            </p>
+            <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                {{ contact.description|default:"Tavsif kiritilmagan"|truncatechars:150 }}
+            </p>
+        </div>
+        {% empty %}
+        <div class="text-center mt-10" data-aos="fade-in">
+            <span class="material-icons text-6xl text-gray-600">inbox</span>
+            <p class="text-2xl text-gray-500 mt-3">Murojaatlar ro'yxati hali shakllantirilmadi</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+    AOS.init();
+</script>
